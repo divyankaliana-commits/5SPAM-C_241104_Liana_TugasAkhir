@@ -4,10 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 public class SessionManager {
-    private static final String PREF_NAME = "CatatanKeuanganSession";
+    private static final String PREF_NAME = "CatatanKeuanganPref";
     private static final String KEY_IS_LOGGED_IN = "isLoggedIn";
     private static final String KEY_USER_ID = "userId";
-    private static final String KEY_NAMA = "namaUser";
+    private static final String KEY_NAMA = "nama";
 
     private SharedPreferences pref;
     private SharedPreferences.Editor editor;
@@ -32,8 +32,8 @@ public class SessionManager {
         return pref.getInt(KEY_USER_ID, -1);
     }
 
-    public String getNamaUser() {
-        return pref.getString(KEY_NAMA, "Pengguna");
+    public String getUserName() {
+        return pref.getString(KEY_NAMA, "User");
     }
 
     public void logoutUser() {
