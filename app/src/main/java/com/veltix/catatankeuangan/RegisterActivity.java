@@ -23,49 +23,48 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register);
 
         dbHelper = new DatabaseHelper(this);
-        etNama = findViewById(R.id.etRegNama);
-        etUsername = findViewById(R.id.etRegUsername);
-        etPassword = findViewById(R.id.etRegPassword);
+
+        etNama = findViewById(R.id.etNamaRegister);
+        etUsername = findViewById(R.id.etUsernameRegister);
+        etPassword = findViewById(R.id.etPasswordRegister);
         Button btnRegister = findViewById(R.id.btnRegister);
         TextView tvKeLogin = findViewById(R.id.tvKeLogin);
 
-        btnRegister.setOnClickListener(v -> prosesDaftar());
+        btnRegister.setOnClickListener(v -> prosesRegister());
         tvKeLogin.setOnClickListener(v -> finish());
     }
 
-    private void prosesDaftar() {
+    private void prosesRegister() {
         String nama = etNama.getText().toString().trim();
         String username = etUsername.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
         if (nama.isEmpty() || username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Gagal: Semua kolom wajib diisi!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Semua kolom wajib diisi!", Toast.LENGTH_SHORT).show();
             return;
         }
 
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-
-        Cursor cursor = db.rawQuery("SELECT id_user FROM " + DatabaseHelper.TABLE_USERS + " WHERE username = ?", new String[]{username});
-        if (cursor.getCount() > 0) {
-            cursor.close();
-            Toast.makeText(this, "Gagal: Username sudah terdaftar!", Toast.LENGTH_SHORT).show();
+        Cursor cek = db.rawQuery("SELECT id_user FROM " + DatabaseHelper.TABLE_USERS + " WHERE username = ?", new String[]{username});
+        if (cek.moveToFirst()) {
+            cek.close();
+            Toast.makeText(this, "Username sudah digunakan, pilih yang lain!", Toast.LENGTH_SHORT).show();
             return;
         }
-        cursor.close();
+        cek.close();
 
         String passwordHash = SecurityHelper.hashPassword(password);
-
         ContentValues values = new ContentValues();
         values.put("nama", nama);
         values.put("username", username);
         values.put("password_hash", passwordHash);
 
-        long result = db.insert(DatabaseHelper.TABLE_USERS, null, values);
-        if (result != -1) {
+        long hasil = db.insert(DatabaseHelper.TABLE_USERS, null, values);
+        if (hasil != -1) {
             Toast.makeText(this, "Registrasi berhasil! Silakan login.", Toast.LENGTH_SHORT).show();
             finish();
         } else {
-            Toast.makeText(this, "Registrasi gagal terjadi kesalahan!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Registrasi gagal!", Toast.LENGTH_SHORT).show();
         }
     }
 }

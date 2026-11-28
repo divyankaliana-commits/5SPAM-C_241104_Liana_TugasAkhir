@@ -31,10 +31,10 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
-
         dbHelper = new DatabaseHelper(this);
-        etUsername = findViewById(R.id.etLoginUsername);
-        etPassword = findViewById(R.id.etLoginPassword);
+
+        etUsername = findViewById(R.id.etUsernameLogin);
+        etPassword = findViewById(R.id.etPasswordLogin);
         Button btnLogin = findViewById(R.id.btnLogin);
         TextView tvKeRegister = findViewById(R.id.tvKeRegister);
 
@@ -49,7 +49,7 @@ public class LoginActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
 
         if (username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Gagal: Username dan Password wajib diisi!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Username dan password wajib diisi!", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -67,13 +67,12 @@ public class LoginActivity extends AppCompatActivity {
             cursor.close();
 
             sessionManager.createLoginSession(userId, nama);
-            Toast.makeText(this, "Login berhasil! Selamat datang, " + nama, Toast.LENGTH_SHORT).show();
-
+            Toast.makeText(this, "Selamat datang, " + nama + "!", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(LoginActivity.this, MainActivity.class));
             finish();
         } else {
             cursor.close();
-            Toast.makeText(this, "Login Gagal: Username atau Password salah!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Username atau password salah!", Toast.LENGTH_SHORT).show();
         }
     }
 }

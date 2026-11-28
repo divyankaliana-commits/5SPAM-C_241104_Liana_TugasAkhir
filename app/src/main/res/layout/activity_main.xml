@@ -5,14 +5,17 @@
     android:background="#F0F7FF"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:padding="18dp">
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="14dp">
+        android:layout_marginBottom="18dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -26,7 +29,7 @@
                 android:layout_height="wrap_content"
                 android:text="Halo, User!"
                 android:textColor="#0C4A6E"
-                android:textSize="20sp"
+                android:textSize="21sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -34,7 +37,8 @@
                 android:layout_height="wrap_content"
                 android:text="Ringkasan keuanganmu hari ini"
                 android:textColor="#475569"
-                android:textSize="12sp"/>
+                android:textSize="13sp"
+                android:layout_marginTop="2dp"/>
         </LinearLayout>
 
         <Button
@@ -50,8 +54,8 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/bg_card_saldo"
-        android:padding="18dp"
-        android:layout_marginBottom="14dp">
+        android:padding="20dp"
+        android:layout_marginBottom="16dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -67,7 +71,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Sisa Saldo: Rp 0"
-            android:textSize="22sp"
+            android:textSize="23sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
             android:layout_marginBottom="8dp"/>
@@ -86,7 +90,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="14dp">
+        android:layout_marginBottom="16dp">
 
         <Button
             android:id="@+id/btnTambahTransaksi"
@@ -117,7 +121,7 @@
         android:textColorHint="#64748B"
         android:inputType="text"
         android:textSize="14sp"
-        android:layout_marginBottom="12dp"/>
+        android:layout_marginBottom="14dp"/>
 
     <TextView
         android:layout_width="wrap_content"
@@ -134,7 +138,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:background="@drawable/bg_list_container"
-        android:padding="4dp"
+        android:padding="6dp"
         android:divider="#E0F2FE"
         android:dividerHeight="1dp"/>
 
